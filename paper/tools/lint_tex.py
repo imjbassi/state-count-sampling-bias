@@ -34,7 +34,9 @@ base = os.path.normpath(os.path.join(os.path.dirname(TEX), gp.group(1))) if gp \
     else os.path.dirname(TEX)
 missing = []
 for img in re.findall(r"\\includegraphics\[[^\]]*\]\{([^}]+)\}", t):
-    if not os.path.exists(os.path.join(base, img)):
+    # LaTeX also searches the .tex file's own directory, not only graphicspath
+    if not (os.path.exists(os.path.join(base, img))
+            or os.path.exists(os.path.join(os.path.dirname(TEX), img))):
         missing.append(img)
 print(f"graphics referenced   : {len(re.findall(r'includegraphics', t))}"
       f"  missing: {len(missing)}")

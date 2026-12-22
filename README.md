@@ -69,7 +69,7 @@ src/
   alanine.py         real-system validation (alanine dipeptide, optional)
 paper/
   manuscript.md   the full manuscript (markdown source)
-  main.tex        submission LaTeX, generated from manuscript.md
+  main.tex        submission LaTeX, generated from manuscript.md, then edited directly
   refs.bib        29 references, built from publisher metadata
   tools/          one-way markdown -> LaTeX pipeline and its checks
   outline.md      section-by-section plan mapped to figures
@@ -188,6 +188,13 @@ an OpenAlex page-range error contradicted by the publisher of record. Anything
 else is reported as a regression. The
 conversion is one-way -- once you begin editing `main.tex` directly, retire
 `manuscript.md` rather than editing both.
+
+The committed `main.tex` has reached that point. It was edited directly for
+the journal submission (title, section names, and the "For Table of Contents
+Only" page with `toc_graphic.pdf`), and `manuscript.md` does not carry those
+edits, so running `build.py` overwrites `main.tex` and drops them. To rebuild
+the PDF from the committed `main.tex` instead, run `pdflatex main`, `bibtex
+main`, then `pdflatex main` twice inside `paper/`.
 
 ## Citing
 

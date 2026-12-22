@@ -165,7 +165,11 @@ class MullerBrown(Potential):
         return np.array(refined)
 
     def _quench(self, xy, steps=400, lr=1e-4):
-        """Steepest descent to nearest local minimum."""
+        """Short steepest-descent relaxation towards the local minimum.
+
+        The default 400 steps of 1e-4 do not run to convergence; assign_basin
+        labels the partly relaxed point by the closest known minimum.
+        """
         p = np.array(xy, dtype=float, copy=True)
         for _ in range(steps):
             p = p - lr * self.gradient(p)

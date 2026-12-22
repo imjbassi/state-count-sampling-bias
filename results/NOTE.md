@@ -31,6 +31,13 @@ under study. They are kept in the repository so the pilot-versus-production
 comparison in Section 9 can be checked, and should not be used for any other
 purpose.
 
+OpenMM treats an integrator random seed of 0 as "choose a new seed when the
+Context is created". The seed-0 trajectory was therefore run with an unseeded
+Langevin integrator, and `python src/alanine.py simulate --seed 0` gives a
+different trajectory on every run. `alanine_sweep_100ns.csv` can be replayed
+from the archived seed-0 DCD, not from a fresh simulation. Seed 1 is passed to
+OpenMM as given.
+
 ## Reproducing
 
 Run `./run_all.sh` on your own machine. It writes fresh files under

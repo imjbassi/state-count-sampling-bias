@@ -67,6 +67,11 @@ def simulate(out_dir="data/alanine", ns=100.0, save_ps=1.0, temperature=300.0,
         1.0 / unit.picosecond,
         2.0 * unit.femtoseconds,
     )
+    if seed == 0:
+        # OpenMM reads an integrator seed of 0 as "pick a new random seed when
+        # the Context is created", so a seed-0 run is not repeatable.
+        print("[alanine] note: OpenMM treats integrator seed 0 as unseeded; "
+              "use a non-zero --seed for a repeatable trajectory")
     integrator.setRandomNumberSeed(seed)
 
     # IMPORTANT: leaving the platform unspecified can silently fall back to
