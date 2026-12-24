@@ -198,7 +198,7 @@ main`, then `pdflatex main` twice inside `paper/`.
 
 ## Citing
 
-See `CITATION.cff`. Paper: *Sampling Budget Biases Apparent Metastable-State Counts in Molecular Simulation*. Preprint on [ChemRxiv](https://chemrxiv.org/doc/3ca81cab-c111-4416-99f8-0b2654e38da7); under review at JCTC (submitted September 15, 2026). Versioned dataset: [10.5281/zenodo.22754433](https://doi.org/10.5281/zenodo.22754433).
+See `CITATION.cff`. Paper: *Sampling Budget Biases Apparent Metastable-State Counts in Molecular Simulation*. Preprint on [ChemRxiv](https://doi.org/10.26434/chemrxiv.15008954/v2); under review at JCTC (submitted September 15, 2026). Versioned dataset: [10.5281/zenodo.22754433](https://doi.org/10.5281/zenodo.22754433).
 
 ## License
 
