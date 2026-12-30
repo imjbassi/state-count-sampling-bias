@@ -179,6 +179,21 @@ including MiKTeX's per-user install directory, which is often not on PATH.
 survive into the LaTeX, every `\cite` key must exist in `refs.bib`, every
 `\ref` must resolve, and every `\includegraphics` path must exist.
 
+## Tests
+
+```bash
+pip install -r requirements-test.txt   # numpy, scipy, scikit-learn, pandas, pytest
+python -m pytest -q
+```
+
+The offline suite covers the analytic potentials and their ground-truth basin
+structure, the Langevin integrator / reflecting boundaries / nonlinear lift,
+all five selection criteria, BIC selection and the recovery metrics, the
+bootstrap and Spearman trend analysis (including the ceiling report), and the
+IID equilibrium control. It deliberately does not import torch, OpenMM,
+MDTraj, or matplotlib, so it runs without a GPU or molecular-dynamics stack.
+CI (`.github/workflows/ci.yml`) runs it on every push.
+
 `--audit` additionally checks all 29 references against OpenAlex and Semantic
 Scholar. Those are independent of Crossref, which is what `refs.bib` is built
 from, so the check is not circular. Five known disagreements are adjudicated in
@@ -202,5 +217,14 @@ See `CITATION.cff`. Paper: *Sampling Budget Biases Apparent Metastable-State Cou
 
 ## License
 
-Code is released under the MIT License (`LICENSE`). The manuscript text and
-figures in `paper/` and `figures*/` are released under CC BY 4.0.
+The repository is dual-licensed by content type; see [`LICENSING.md`](LICENSING.md)
+for the per-path table.
+
+- Code (`src/`, `tests/`, `run_all.sh`, `paper/tools/`): MIT, see
+  [`LICENSE`](LICENSE).
+- Manuscript text, figures, results, and data (`paper/`, `figures*/`,
+  `results/`, `data/`): CC BY 4.0, see
+  [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0).
+
+`CITATION.cff` records MIT for the software work and states the split in its
+message; the CC BY 4.0 terms are shipped in `LICENSE-CC-BY-4.0`.

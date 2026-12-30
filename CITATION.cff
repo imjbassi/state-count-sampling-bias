@@ -2,7 +2,10 @@ cff-version: 1.2.0
 title: >-
   Sampling Budget Biases Apparent Metastable-State Counts in Molecular
   Simulation
-message: If you use this software or its results, please cite it as below.
+message: >-
+  If you use this software or its results, please cite it as below. Code is
+  MIT-licensed (LICENSE); manuscript text, figures, results, and data are
+  CC BY 4.0 (LICENSE-CC-BY-4.0). See LICENSING.md for the per-path table.
 type: software
 authors:
   - given-names: Jaiveer

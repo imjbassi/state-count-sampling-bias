@@ -1,0 +1,10 @@
+# Minimal packages for the offline pytest suite and CI. The tests cover the
+# numerical core (potentials, integrator, selection/clustering, analysis) and
+# intentionally do not import torch, matplotlib, tabulate, openmm, or mdtraj;
+# those are covered by requirements.txt and requirements-md-lock.txt for the
+# full pipelines. CI installs this file, not the GPU stack.
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+pandas>=2.0
+pytest>=8.0

@@ -220,7 +220,11 @@ def ceiling_report(df, kmax=15):
 
 def load(path):
     df = pd.read_csv(path)
-    for c in df.columns:
-        if c.startswith(("k_", "ari_", "nmi_")):
-            df[c] = pd.to_numeric(df[c], errors="coerce")
-    return df
+    metric_cols = [c for c in df.columns if c.startswith(("k_", "ari_", "nmi_"))]
+    if not metric_cols:
+        return df
+    # Coerce in one pass on a new frame rather than assigning column-by-column
+    # on the frame being iterated (chained-assignment warning under pandas 3).
+    return df.assign(
+        **{c: pd.to_numeric(df[c], errors="coerce") for c in metric_cols}
+    )
